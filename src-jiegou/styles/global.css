@@ -1,0 +1,277 @@
+@import 'cesium/Build/Cesium/Widgets/widgets.css';
+
+:root {
+  color: #e9f2ff;
+  background: #08111f;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --panel: rgba(9, 19, 32, 0.88);
+  --panel-border: rgba(148, 163, 184, 0.24);
+  --muted: #9fb0c7;
+  --cyan: #27e0ff;
+  --pink: #ff5c7a;
+  --green: #3ee97a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+button {
+  min-height: 40px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 8px;
+  color: #e9f2ff;
+  background: rgba(15, 29, 48, 0.9);
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    transform 0.18s ease;
+}
+
+button:hover {
+  border-color: rgba(39, 224, 255, 0.65);
+  background: rgba(21, 43, 70, 0.95);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.mission-shell {
+  display: grid;
+  grid-template-columns: minmax(320px, 390px) 1fr;
+  width: 100%;
+  height: 100%;
+  background: #07101b;
+}
+
+.mission-panel {
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  padding: 28px;
+  border-right: 1px solid var(--panel-border);
+  background: var(--panel);
+  box-shadow: 18px 0 40px rgba(0, 0, 0, 0.22);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 30px;
+  line-height: 1.12;
+}
+
+.mission-copy {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metric-grid article {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: rgba(15, 29, 48, 0.74);
+}
+
+.metric-grid span,
+.control-block label,
+.control-block .label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.metric-grid strong {
+  display: block;
+  margin-top: 8px;
+  color: #ffffff;
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.control-block {
+  display: grid;
+  gap: 10px;
+}
+
+.progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.progress-head span {
+  min-width: 0;
+}
+
+.progress-head strong {
+  color: #ffffff;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cyan), var(--pink));
+  transition: width 0.2s ease;
+}
+
+.button-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+button.primary {
+  border-color: rgba(39, 224, 255, 0.48);
+  color: #04101d;
+  background: var(--cyan);
+  font-weight: 800;
+}
+
+select {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  color: #ffffff;
+  background: rgba(15, 29, 48, 0.92);
+  padding: 0 12px;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: rgba(4, 12, 22, 0.62);
+}
+
+.segmented button {
+  min-height: 34px;
+  border-color: transparent;
+  background: transparent;
+}
+
+.segmented button.active {
+  color: #06121f;
+  background: #ffcf33;
+  font-weight: 800;
+}
+
+.waypoint-list {
+  display: grid;
+  gap: 8px;
+  min-height: 0;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.waypoint-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--green);
+  border-radius: 8px;
+  color: var(--muted);
+  background: rgba(15, 29, 48, 0.72);
+}
+
+.waypoint-item strong {
+  flex: 0 0 auto;
+  color: #ffffff;
+}
+
+.viewer-wrap,
+.cesium-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+.cesium-viewer-bottom,
+.cesium-credit-lightbox-overlay {
+  display: none !important;
+}
+
+@media (max-width: 860px) {
+  body {
+    overflow: auto;
+  }
+
+  .mission-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 68vh;
+    min-height: 100%;
+  }
+
+  .mission-panel {
+    border-right: 0;
+    border-bottom: 1px solid var(--panel-border);
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+}
